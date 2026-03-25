@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Poils & Plumes — Maquette Réseaux Sociaux</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: #F0EDE8; }
+  button { cursor: pointer; }
+  img { display: block; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+/*
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   🐾  GUIDE POUR MODIFIER LA MAQUETTE  🐾                       ║
+║                                                                  ║
+║   1. CHANGER UNE PHOTO :                                        ║
+║      → Trouve la section "PHOTOS" ci-dessous                    ║
+║      → Remplace le lien URL par ta propre image                 ║
+║      → Tu peux utiliser :                                        ║
+║        • Un lien Unsplash (ex: https://images.unsplash.com/...) ║
+║        • Un lien Google Drive (partage public)                   ║
+║        • Un fichier local : mets l'image dans le même dossier   ║
+║          que ce fichier HTML et écris juste le nom :             ║
+║          "ma-photo.jpg"                                          ║
+║                                                                  ║
+║   2. CHANGER UN TEXTE :                                          ║
+║      → Trouve la section "PUBLICATIONS" ci-dessous              ║
+║      → Modifie le texte entre les guillemets ""                  ║
+║      → Pour un retour à la ligne, utilise \n                    ║
+║                                                                  ║
+║   3. CHANGER LE LOGO :                                           ║
+║      → Trouve la ligne "LOGO" ci-dessous                        ║
+║      → Remplace le lien par ton propre logo                     ║
+║                                                                  ║
+║   4. SAUVEGARDER :                                               ║
+║      → Sauvegarde le fichier (Ctrl+S)                           ║
+║      → Rafraîchis le navigateur (F5) pour voir les changements  ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+*/
+
+
+// ┌─────────────────────────────────────────────┐
+// │  🖼️  LOGO — Remplace ce lien par ton logo   │
+// └─────────────────────────────────────────────┘
+const LOGO = "https://poils-et-plumes.vercel.app/Logo.png";
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  📷  PHOTOS — Remplace chaque lien par tes propres images   │
+// │                                                              │
+// │  Pour utiliser une image locale, mets-la dans le même        │
+// │  dossier et écris juste le nom : "photo1.jpg"                │
+// │                                                              │
+// │  Pour Unsplash : garde le format avec ?w=600&h=600&fit=crop  │
+// └──────────────────────────────────────────────────────────────┘
+
+const PHOTOS = {
+
+  // --- Photo de couverture Facebook (format large) ---
+  couverture: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&h=350&fit=crop",
+
+  // --- Photos pour les publications Facebook ---
+  fb_post1_toilettage: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&h=600&fit=crop",
+  fb_post2_chat: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&h=600&fit=crop",
+  fb_post3_photo1: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&h=600&fit=crop",
+  fb_post3_photo2: "https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=600&h=600&fit=crop",
+  fb_post3_photo3: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&h=600&fit=crop",
+  fb_post5_chien: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=600&fit=crop",
+  fb_post6_perroquet: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&h=600&fit=crop",
+
+  // --- Photos pour la grille Instagram (9 photos) ---
+  ig_grille_1: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=600&fit=crop",
+  ig_grille_2: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&h=600&fit=crop",
+  ig_grille_3: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&h=600&fit=crop",
+  ig_grille_4: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=600&h=600&fit=crop",
+  ig_grille_5: "https://images.unsplash.com/photo-1516728778615-2d590ea1855e?w=600&h=600&fit=crop",
+  ig_grille_6: "https://images.unsplash.com/photo-1595433707802-6b2626ef1c91?w=600&h=600&fit=crop",
+  ig_grille_7: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&h=600&fit=crop",
+  ig_grille_8: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&h=600&fit=crop",
+  ig_grille_9: "https://images.unsplash.com/photo-1543549790-8b5f4a028cfb?w=600&h=600&fit=crop",
+
+  // --- Photos pour les stories highlights Instagram ---
+  story_toilettage: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=200&h=200&fit=crop",
+  story_chats: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=200&h=200&fit=crop",
+  story_nac: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=200&h=200&fit=crop",
+  story_conseils: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop",
+  story_avis: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&h=200&fit=crop",
+
+  // --- Photos pour les publications Instagram ---
+  ig_post1: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=600&fit=crop",
+  ig_post2: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&h=600&fit=crop",
+  ig_post3: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&h=600&fit=crop",
+  ig_post4: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&h=600&fit=crop",
+  ig_post5: "https://images.unsplash.com/photo-1583337130417-13104dec14a4?w=600&h=600&fit=crop",
+};
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  📝  PUBLICATIONS FACEBOOK                                   │
+// │                                                              │
+// │  Modifie le texte, les likes, commentaires, etc.             │
+// │  \n = retour à la ligne                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+const POSTS_FACEBOOK = [
+  {
+    temps: "Hier à 14:30",
+    texte: "✨ Transformation du jour !\n\nCe petit Yorkshire était tout emmêlé et inconfortable. Après un bain doux, un séchage en cabine pro et une coupe soignée… regardez le résultat ! 😍\n\nVotre compagnon aussi mérite d'être chouchouté 🐶\n📞 Prenez RDV pour un toilettage complet.\n\n#Toilettage #AvantAprès #PoilsEtPlumes #Ariana",
+    photo: "fb_post1_toilettage",  // ← nom de la photo dans PHOTOS
+    likes: 47,
+    commentaires: 12,
+    partages: 5,
+  },
+  {
+    temps: "Mardi à 10:15",
+    texte: "😺 Minou est venu aujourd'hui pour sa visite de contrôle !\n\nPoids stable, vaccins à jour, tout va bien pour ce beau tigré. Son propriétaire repart rassuré 💚\n\nRappel : une visite annuelle suffit pour garder votre chat en pleine forme.\n📍 Poils & Plumes — 3 rue Sod Maareb, Ennasr\n\n#Chat #VisiteVéto #SantéAnimale #PoilsEtPlumes #Ariana",
+    photo: "fb_post2_chat",
+    likes: 92,
+    commentaires: 18,
+    partages: 7,
+  },
+  {
+    temps: "Lundi à 16:00",
+    texte: "📸 Visite guidée de notre clinique !\n\nVoici un aperçu de l'univers Poils & Plumes : nos patients fidèles, nos soins quotidiens et tout l'amour qu'on met dans chaque consultation.\n\nChaque espace est conçu pour le confort de vos compagnons 🏥🐾\n\n#Clinique #Ariana #Ennasr #VétérinaireTunisie",
+    photos_multiples: ["fb_post3_photo1", "fb_post3_photo2", "fb_post3_photo3"],
+    likes: 61,
+    commentaires: 15,
+    partages: 8,
+  },
+  {
+    temps: "Dimanche à 09:00",
+    texte: "💡 Le saviez-vous ?\n\nLa vaccination de votre chat ou chien n'est pas un luxe — c'est une nécessité.\n\n🔹 Protège contre les maladies graves\n🔹 Obligatoire pour voyager\n🔹 Un rappel annuel suffit\n\nVotre animal est-il à jour ? Passez nous voir 📍\n\n#Vaccination #ConseilVéto #SantéAnimale",
+    carte: { emoji: "💉", titre: "Votre animal est-il\nvacciné ?", sousTitre: "La vaccination protège contre des maladies graves" },
+    likes: 34,
+    commentaires: 8,
+    partages: 19,
+  },
+  {
+    temps: "Samedi à 11:30",
+    texte: "🐶 Patient du jour : ce magnifique Golden Retriever est venu pour un check-up complet !\n\nExamen clinique, détartrage et rappel vaccin — tout est en ordre. Regardez ce sourire ! 😄\n\n#GoldenRetriever #CheckUp #PoilsEtPlumes #VétérinaireAriana",
+    photo: "fb_post5_chien",
+    likes: 128,
+    commentaires: 31,
+    partages: 12,
+  },
+  {
+    temps: "Jeudi à 09:45",
+    texte: "🦜 Chez Poils & Plumes, on soigne aussi les compagnons à plumes !\n\nCe superbe perroquet est venu pour un bilan de santé. Notre équipe est formée pour chaque espèce.\n\nOiseaux, rongeurs, fennecs, lapins… venez nous voir !\n\n#NAC #Perroquet #Oiseaux #VétérinaireAriana #PoilsEtPlumes",
+    photo: "fb_post6_perroquet",
+    likes: 76,
+    commentaires: 22,
+    partages: 11,
+  },
+];
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  📝  PUBLICATIONS INSTAGRAM                                  │
+// │                                                              │
+// │  Modifie le texte, les hashtags, les likes, etc.             │
+// └──────────────────────────────────────────────────────────────┘
+
+const POSTS_INSTAGRAM = [
+  {
+    photo: "ig_post1",
+    legende: "🐶 Patient du jour ! Ce magnifique Golden est venu pour son check-up annuel. Poids stable, vaccins à jour — il repart en pleine forme ! 💪",
+    hashtags: "#GoldenRetriever #CheckUp #VétérinaireAriana #PoilsEtPlumes #Ariana #Tunisie",
+    likes: 128,
+    commentaires: 31,
+    temps: "Il y a 1 jour",
+    lieu: "Poils & Plumes — Clinique Vétérinaire",
+  },
+  {
+    photo: "ig_post2",
+    legende: "😺 Minou le tigré est passé pour sa visite de contrôle. Tout va bien pour ce beau bonhomme ! Une visite par an suffit pour garder votre chat en pleine santé 💚",
+    hashtags: "#Chat #Minou #ConsultationVéto #PoilsEtPlumes #SantéAnimale #Ariana",
+    likes: 92,
+    commentaires: 18,
+    temps: "Il y a 3 jours",
+    lieu: "Ennasr, Ariana",
+  },
+  {
+    photo: "ig_post3",
+    legende: "🦜 On soigne aussi les compagnons à plumes ! Ce superbe perroquet est venu pour un bilan complet : plumage, pesée, alimentation — tout est parfait !",
+    hashtags: "#Perroquet #NAC #Oiseaux #VétérinaireAriana #PoilsEtPlumes #SoinsAnimaux",
+    likes: 76,
+    commentaires: 22,
+    temps: "Il y a 5 jours",
+    lieu: "Poils & Plumes — Clinique Vétérinaire",
+  },
+  {
+    photo: "ig_post4",
+    legende: "🐰 Petit nouveau à la clinique ! Ce lapin nain est venu pour sa première visite. Examen, conseils alimentation et câlins — bienvenue dans la famille !",
+    hashtags: "#Lapin #NAC #NouveauPatient #PoilsEtPlumes #VétérinaireAriana #Ariana",
+    likes: 64,
+    commentaires: 14,
+    temps: "Il y a 1 semaine",
+    lieu: "Ennasr, Ariana",
+  },
+  {
+    photo: "ig_post5",
+    legende: "✨ Avant / Après toilettage ! Ce petit Yorkshire est reparti tout beau tout propre après un bain, séchage cabine pro et coupe soignée 😍",
+    hashtags: "#Toilettage #AvantAprès #Yorkshire #PoilsEtPlumes #Ariana #ChienHeureux",
+    likes: 47,
+    commentaires: 12,
+    temps: "Il y a 1 semaine",
+    lieu: "Poils & Plumes — Clinique Vétérinaire",
+  },
+];
+
+
+// ════════════════════════════════════════════════════════════════
+//  ⚠️  NE MODIFIE RIEN EN DESSOUS (sauf si tu sais coder)  ⚠️
+// ════════════════════════════════════════════════════════════════
+
+const { useState } = React;
+
+const Ic = {
+  like: (s=20) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('path',{d:"M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"})),
+  comment: (s=20) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('path',{d:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"})),
+  share: (s=20) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('path',{d:"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"}),React.createElement('polyline',{points:"16 6 12 2 8 6"}),React.createElement('line',{x1:12,y1:2,x2:12,y2:15})),
+  heart: (s=20,f=false) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:f?"#ED4956":"none",stroke:f?"#ED4956":"currentColor",strokeWidth:2},React.createElement('path',{d:"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"})),
+  send: (s=20) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('line',{x1:22,y1:2,x2:11,y2:13}),React.createElement('polygon',{points:"22 2 15 22 11 13 2 9 22 2"})),
+  bookmark: (s=20) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('path',{d:"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"})),
+  globe: (s=14) => React.createElement('svg',{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2},React.createElement('circle',{cx:12,cy:12,r:10}),React.createElement('line',{x1:2,y1:12,x2:22,y2:12}),React.createElement('path',{d:"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"})),
+};
+
+const ph = (name) => PHOTOS[name] || name;
+
+const Ava = ({size=40, ring=false}) => (
+  <div style={{width:size,height:size,borderRadius:"50%",flexShrink:0,...(ring?{background:"linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)",padding:2.5}:{})}}>
+    <div style={{width:"100%",height:"100%",borderRadius:"50%",overflow:"hidden",background:"white",border:ring?"2.5px solid white":"none"}}>
+      <img src={LOGO} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}} />
+    </div>
+  </div>
+);
+
+const FBPost = ({post}) => (
+  <div style={{background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.08)",marginBottom:14}}>
+    <div style={{display:"flex",alignItems:"center",gap:10,padding:"12px 16px"}}>
+      <Ava size={40}/>
+      <div style={{flex:1}}>
+        <span style={{fontWeight:700,fontSize:14,color:"#1C1E21"}}>Poils & Plumes</span>
+        <div style={{display:"flex",alignItems:"center",gap:4,fontSize:12,color:"#65676B"}}>
+          <span>{post.temps}</span><span>·</span>{Ic.globe(12)}
+        </div>
+      </div>
+      <span style={{fontSize:20,color:"#65676B"}}>···</span>
+    </div>
+    <div style={{padding:"0 16px 10px",fontSize:14,color:"#1C1E21",lineHeight:1.55,whiteSpace:"pre-line"}}>{post.texte}</div>
+    
+    {post.photo && <img src={ph(post.photo)} alt="" style={{width:"100%",height:380,objectFit:"cover"}}/>}
+    
+    {post.photos_multiples && (
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gridTemplateRows:post.photos_multiples.length>2?"1fr 1fr":"1fr",gap:2,height:post.photos_multiples.length>2?380:260}}>
+        {post.photos_multiples.map((src,i) => (
+          <img key={i} src={ph(src)} alt="" style={{width:"100%",height:"100%",objectFit:"cover",...(i===0&&post.photos_multiples.length===3?{gridRow:"1/3"}:{})}}/>
+        ))}
+      </div>
+    )}
+    
+    {post.carte && (
+      <div style={{height:260,background:"linear-gradient(135deg,#2CC5D3,#1BA8B5)",display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",padding:30,textAlign:"center",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\'%3E%3Ctext x=\'10\' y=\'30\' font-size=\'20\'%3E🐾%3C/text%3E%3C/svg%3E")',backgroundSize:"50px"}}/>
+        <span style={{fontSize:48,marginBottom:14,position:"relative"}}>{post.carte.emoji}</span>
+        <span style={{color:"white",fontSize:22,fontWeight:800,lineHeight:1.3,position:"relative",whiteSpace:"pre-line"}}>{post.carte.titre}</span>
+        <span style={{color:"rgba(255,255,255,0.8)",fontSize:13,marginTop:8,position:"relative"}}>{post.carte.sousTitre}</span>
+      </div>
+    )}
+
+    <div style={{padding:"8px 16px",display:"flex",justifyContent:"space-between",fontSize:13,color:"#65676B",borderBottom:"1px solid #E4E6EB"}}>
+      <div style={{display:"flex",alignItems:"center",gap:4}}>
+        <span style={{background:"#1877F2",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:10}}>👍</span>
+        <span style={{background:"#ED4956",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:10,marginLeft:-6}}>❤️</span>
+        <span style={{marginLeft:4}}>{post.likes}</span>
+      </div>
+      <span>{post.commentaires} commentaires · {post.partages} partages</span>
+    </div>
+    <div style={{display:"flex",padding:"4px 8px"}}>
+      {[{i:Ic.like(18),l:"J'aime"},{i:Ic.comment(18),l:"Commenter"},{i:Ic.share(18),l:"Partager"}].map((a,idx) => (
+        <button key={idx} style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:6,padding:"10px 0",border:"none",background:"transparent",color:"#65676B",fontSize:13,fontWeight:600,borderRadius:6}}>{a.i}{a.l}</button>
+      ))}
+    </div>
+  </div>
+);
+
+const IGPost = ({post}) => (
+  <div style={{background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.08)",marginBottom:14}}>
+    <div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px"}}>
+      <Ava size={32} ring/>
+      <div style={{flex:1}}>
+        <span style={{fontWeight:600,fontSize:13,color:"#262626"}}>poilsetplumes.vet</span>
+        {post.lieu && <div style={{fontSize:11,color:"#8E8E8E"}}>{post.lieu}</div>}
+      </div>
+      <span style={{fontSize:16,color:"#262626"}}>···</span>
+    </div>
+    <img src={ph(post.photo)} alt="" style={{width:"100%",aspectRatio:"1/1",objectFit:"cover"}}/>
+    <div style={{padding:"10px 14px 4px",display:"flex",justifyContent:"space-between"}}>
+      <div style={{display:"flex",gap:16,alignItems:"center"}}>{Ic.heart(24,true)}{Ic.comment(24)}{Ic.send(24)}</div>
+      {Ic.bookmark(24)}
+    </div>
+    <div style={{padding:"4px 14px 12px"}}>
+      <div style={{fontWeight:600,fontSize:13,color:"#262626",marginBottom:4}}>{post.likes} J'aime</div>
+      <div style={{fontSize:13,color:"#262626",lineHeight:1.55}}>
+        <span style={{fontWeight:600}}>poilsetplumes.vet</span> {post.legende}
+        <br/><span style={{color:"#00376B"}}>{post.hashtags}</span>
+      </div>
+      <div style={{fontSize:12,color:"#8E8E8E",marginTop:5}}>Voir les {post.commentaires} commentaires</div>
+      <div style={{fontSize:11,color:"#C7C7C7",marginTop:4,textTransform:"uppercase",letterSpacing:0.5}}>{post.temps}</div>
+    </div>
+  </div>
+);
+
+function App() {
+  const [tab, setTab] = useState("facebook");
+  const [igTab, setIgTab] = useState("grid");
+
+  const igGrid = ["ig_grille_1","ig_grille_2","ig_grille_3","ig_grille_4","ig_grille_5","ig_grille_6","ig_grille_7","ig_grille_8","ig_grille_9"];
+  const stories = [
+    {l:"Toilettage",img:"story_toilettage",c:"#2CC5D3"},
+    {l:"Chats",img:"story_chats",c:"#F5A623"},
+    {l:"NAC",img:"story_nac",c:"#8BC34A"},
+    {l:"Conseils",img:"story_conseils",c:"#1BA8B5"},
+    {l:"Avis",img:"story_avis",c:"#FF7043"},
+  ];
+
+  return (
+    <div style={{minHeight:"100vh",background:"#F0EDE8"}}>
+      {/* Header */}
+      <div style={{background:"linear-gradient(135deg,#6D4C2E 0%,#A67C52 40%,#2CC5D3 100%)",padding:"36px 20px 28px",textAlign:"center",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",inset:0,opacity:0.06,backgroundImage:'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\'%3E%3Ctext x=\'10\' y=\'30\' font-size=\'20\'%3E🐾%3C/text%3E%3C/svg%3E")',backgroundSize:"50px"}}/>
+        <div style={{position:"relative"}}>
+          <div style={{display:"inline-flex",alignItems:"center",gap:10,background:"rgba(255,255,255,0.15)",borderRadius:50,padding:"5px 16px 5px 5px",marginBottom:10}}>
+            <img src={LOGO} alt="" style={{width:40,height:40,borderRadius:"50%",objectFit:"cover",border:"2px solid rgba(255,255,255,0.4)",background:"white"}}/>
+            <span style={{color:"white",fontWeight:700,fontSize:14,letterSpacing:0.5}}>POILS & PLUMES</span>
+          </div>
+          <h1 style={{color:"white",fontSize:24,fontWeight:800,margin:"10px 0 4px"}}>Maquette Réseaux Sociaux</h1>
+          <p style={{color:"rgba(255,255,255,0.8)",fontSize:13}}>Facebook & Instagram — Proposition professionnelle</p>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div style={{display:"flex",justifyContent:"center",gap:8,padding:"14px 20px 0",position:"sticky",top:0,zIndex:100,background:"#F0EDE8"}}>
+        {[{id:"facebook",label:"Facebook",c:"#1877F2"},{id:"instagram",label:"Instagram",c:"#E4405F"}].map(t => (
+          <button key={t.id} onClick={()=>setTab(t.id)} style={{
+            flex:1,maxWidth:200,padding:"11px 16px",
+            border:tab===t.id?`2px solid ${t.c}`:"2px solid transparent",
+            borderRadius:12,background:tab===t.id?"white":"rgba(255,255,255,0.5)",
+            display:"flex",alignItems:"center",justifyContent:"center",gap:8,
+            fontWeight:tab===t.id?700:500,fontSize:15,color:tab===t.id?t.c:"#888",
+            transition:"all 0.2s",boxShadow:tab===t.id?`0 2px 10px ${t.c}20`:"none",
+          }}>
+            {t.id==="facebook"?<span style={{background:"#1877F2",color:"white",borderRadius:6,width:22,height:22,display:"inline-flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:14}}>f</span>:<span style={{fontSize:17}}>📷</span>}
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{maxWidth:500,margin:"0 auto",padding:"14px 12px 50px"}}>
+
+        {/* FACEBOOK */}
+        {tab==="facebook" && <>
+          <div style={{textAlign:"center",margin:"6px 0 14px"}}>
+            <span style={{background:"#1877F2",color:"white",fontSize:10,fontWeight:700,padding:"3px 10px",borderRadius:20,letterSpacing:1,textTransform:"uppercase"}}>Maquette Page Facebook</span>
+          </div>
+
+          {/* FB Cover */}
+          <div style={{background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.08)",marginBottom:14}}>
+            <div style={{height:200,position:"relative",overflow:"hidden"}}>
+              <img src={ph("couverture")} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+              <div style={{position:"absolute",inset:0,background:"linear-gradient(to top,rgba(44,197,211,0.9) 0%,rgba(44,197,211,0.35) 35%,transparent 65%)"}}/>
+              <div style={{position:"absolute",bottom:14,left:110,color:"white"}}>
+                <div style={{fontSize:22,fontWeight:800,textShadow:"0 2px 6px rgba(0,0,0,0.4)"}}>Poils & Plumes</div>
+                <div style={{fontSize:12,opacity:0.95}}>Clinique Vétérinaire — Ennasr, Ariana 🐾</div>
+              </div>
+            </div>
+            <div style={{padding:"0 16px 16px",position:"relative"}}>
+              <div style={{display:"flex",alignItems:"flex-end",gap:12,marginTop:-36}}>
+                <div style={{width:86,height:86,borderRadius:"50%",border:"4px solid white",overflow:"hidden",background:"white",boxShadow:"0 2px 8px rgba(0,0,0,0.15)",flexShrink:0}}>
+                  <img src={LOGO} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                </div>
+              </div>
+              <p style={{fontSize:13,color:"#65676B",margin:"10px 0",lineHeight:1.55}}>
+                🐾 Clinique vétérinaire à Ennasr, Ariana<br/>
+                🩺 Consultation • Vaccination • Chirurgie • Toilettage<br/>
+                🦜 Spécialistes NAC : oiseaux, fennecs, rongeurs<br/>
+                📍 3 rue Sod Maareb | 7j/7 · 🌐 poils-et-plumes.vercel.app
+              </p>
+              <div style={{display:"flex",gap:16,fontSize:13,color:"#65676B",marginBottom:12}}>
+                <span><b style={{color:"#1C1E21"}}>1.2K</b> J'aime</span>
+                <span><b style={{color:"#1C1E21"}}>1.4K</b> Abonnés</span>
+                <span>⭐ <b style={{color:"#1C1E21"}}>5.0</b></span>
+              </div>
+              <div style={{display:"flex",gap:8}}>
+                <button style={{flex:1,background:"#1877F2",color:"white",border:"none",borderRadius:8,padding:"8px 0",fontWeight:600,fontSize:14}}>👍 J'aime</button>
+                <button style={{flex:1,background:"#E4E6EB",color:"#1C1E21",border:"none",borderRadius:8,padding:"8px 0",fontWeight:600,fontSize:14}}>💬 Message</button>
+              </div>
+            </div>
+          </div>
+
+          <div style={{textAlign:"center",margin:"18px 0 10px"}}>
+            <span style={{background:"rgba(0,0,0,0.06)",fontSize:10,fontWeight:600,padding:"3px 12px",borderRadius:20,color:"#65676B"}}>EXEMPLES DE PUBLICATIONS</span>
+          </div>
+
+          {POSTS_FACEBOOK.map((post,i) => <FBPost key={i} post={post}/>)}
+
+          <div style={{background:"linear-gradient(135deg,#E0F7FA,#B2EBF2)",borderRadius:12,padding:18,marginTop:6,border:"1px solid #2CC5D344"}}>
+            <div style={{fontSize:13,fontWeight:700,color:"#1BA8B5",marginBottom:6}}>💡 Stratégie proposée — 4 posts/semaine</div>
+            <div style={{fontSize:12,color:"#6D4C2E",lineHeight:1.7}}>
+              🐾 Lun — Transformation toilettage<br/>💡 Mer — Conseil santé animale<br/>🦊 Ven — Patient du jour<br/>⭐ Dim — Témoignage client ou FAQ
+            </div>
+          </div>
+        </>}
+
+        {/* INSTAGRAM */}
+        {tab==="instagram" && <>
+          <div style={{textAlign:"center",margin:"6px 0 14px"}}>
+            <span style={{background:"linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)",color:"white",fontSize:10,fontWeight:700,padding:"3px 10px",borderRadius:20,letterSpacing:1,textTransform:"uppercase"}}>Maquette Profil Instagram</span>
+          </div>
+
+          {/* IG Profile */}
+          <div style={{background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,0.08)",marginBottom:14}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 16px",borderBottom:"1px solid #EFEFEF"}}>
+              <div style={{display:"flex",alignItems:"center",gap:4}}>
+                <span style={{fontWeight:700,fontSize:17,color:"#262626"}}>poilsetplumes.vet</span>
+                <span style={{fontSize:12}}>▾</span>
+              </div>
+              <div style={{display:"flex",gap:18}}><span style={{fontSize:22}}>＋</span><span style={{fontSize:22}}>☰</span></div>
+            </div>
+            <div style={{padding:16}}>
+              <div style={{display:"flex",alignItems:"center",gap:20,marginBottom:14}}>
+                <Ava size={78} ring/>
+                <div style={{display:"flex",gap:18,flex:1,justifyContent:"center"}}>
+                  {[{n:"27",l:"Publications"},{n:"1.2k",l:"Abonnés"},{n:"86",l:"Abonnements"}].map((s,i) => (
+                    <div key={i} style={{textAlign:"center"}}>
+                      <div style={{fontWeight:700,fontSize:16,color:"#262626"}}>{s.n}</div>
+                      <div style={{fontSize:12,color:"#8E8E8E"}}>{s.l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{marginBottom:12}}>
+                <div style={{fontWeight:700,fontSize:14,color:"#262626"}}>Poils & Plumes 🐾</div>
+                <div style={{fontSize:13,color:"#262626",lineHeight:1.5}}>
+                  <span style={{color:"#8E8E8E"}}>Clinique vétérinaire</span><br/>
+                  🩺 Consultation • Chirurgie • Toilettage<br/>
+                  🦜 Spécialistes NAC — 📍 Ennasr, Ariana<br/>
+                  ⬇️ Prenez RDV en ligne
+                </div>
+                <span style={{fontSize:13,color:"#00376B",fontWeight:600}}>poils-et-plumes.vercel.app</span>
+              </div>
+              <div style={{display:"flex",gap:6}}>
+                <button style={{flex:2,background:"#0095F6",color:"white",border:"none",borderRadius:8,padding:"7px 0",fontWeight:600,fontSize:13}}>Suivre</button>
+                <button style={{flex:2,background:"#EFEFEF",color:"#262626",border:"none",borderRadius:8,padding:"7px 0",fontWeight:600,fontSize:13}}>Message</button>
+                <button style={{width:36,background:"#EFEFEF",border:"none",borderRadius:8,fontSize:12}}>▾</button>
+              </div>
+            </div>
+
+            {/* Stories */}
+            <div style={{padding:"6px 16px 10px",display:"flex",gap:14,overflowX:"auto"}}>
+              {stories.map((s,i) => (
+                <div key={i} style={{textAlign:"center",flexShrink:0}}>
+                  <div style={{width:62,height:62,borderRadius:"50%",border:`2.5px solid ${s.c}`,padding:2,marginBottom:4}}>
+                    <div style={{width:"100%",height:"100%",borderRadius:"50%",overflow:"hidden"}}>
+                      <img src={ph(s.img)} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                    </div>
+                  </div>
+                  <span style={{fontSize:11,color:"#262626"}}>{s.l}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Grid tabs */}
+            <div style={{display:"flex",borderTop:"1px solid #EFEFEF"}}>
+              {["grid","reels","tagged"].map(t => (
+                <button key={t} onClick={()=>setIgTab(t)} style={{
+                  flex:1,padding:"11px 0",border:"none",background:"transparent",
+                  borderTop:igTab===t?"2px solid #262626":"2px solid transparent",
+                  color:igTab===t?"#262626":"#8E8E8E",display:"flex",alignItems:"center",justifyContent:"center",marginTop:-1,
+                }}>
+                  {t==="grid"&&<svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="1" width="6.5" height="6.5" rx=".5"/><rect x="8.75" y="1" width="6.5" height="6.5" rx=".5"/><rect x="16.5" y="1" width="6.5" height="6.5" rx=".5"/><rect x="1" y="8.75" width="6.5" height="6.5" rx=".5"/><rect x="8.75" y="8.75" width="6.5" height="6.5" rx=".5"/><rect x="16.5" y="8.75" width="6.5" height="6.5" rx=".5"/><rect x="1" y="16.5" width="6.5" height="6.5" rx=".5"/><rect x="8.75" y="16.5" width="6.5" height="6.5" rx=".5"/><rect x="16.5" y="16.5" width="6.5" height="6.5" rx=".5"/></svg>}
+                  {t==="reels"&&<svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="2" width="20" height="20" rx="4"/><polygon points="10 8 16 12 10 16" fill="currentColor" stroke="none"/></svg>}
+                  {t==="tagged"&&<svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>}
+                </button>
+              ))}
+            </div>
+
+            {igTab==="grid" && (
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:2}}>
+                {igGrid.map((name,i) => (
+                  <div key={i} style={{position:"relative",paddingBottom:"100%",overflow:"hidden"}}>
+                    <img src={ph(name)} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}}/>
+                  </div>
+                ))}
+              </div>
+            )}
+            {igTab!=="grid" && (
+              <div style={{padding:36,textAlign:"center",color:"#8E8E8E",fontSize:13}}>
+                {igTab==="reels"?"🎬 Reels : coulisses, transformations, FAQ véto…":"📸 Photos identifiées par les clients"}
+              </div>
+            )}
+          </div>
+
+          <div style={{textAlign:"center",margin:"18px 0 10px"}}>
+            <span style={{background:"rgba(0,0,0,0.06)",fontSize:10,fontWeight:600,padding:"3px 12px",borderRadius:20,color:"#65676B"}}>EXEMPLES DE PUBLICATIONS</span>
+          </div>
+
+          {POSTS_INSTAGRAM.map((post,i) => <IGPost key={i} post={post}/>)}
+
+          <div style={{background:"linear-gradient(135deg,#E0F7FA,#B2EBF2)",borderRadius:12,padding:18,marginTop:6,border:"1px solid #2CC5D344"}}>
+            <div style={{fontSize:13,fontWeight:700,color:"#1BA8B5",marginBottom:6}}>📸 Stratégie Instagram — 3 posts + 5 stories/sem</div>
+            <div style={{fontSize:12,color:"#6D4C2E",lineHeight:1.7}}>
+              📷 Feed — Photos pro (patients, avant/après, équipe)<br/>🎬 Reels — Coulisses, FAQ rapide, transformations<br/>📖 Stories — Sondages, quiz santé, quotidien<br/>✨ Highlights — Toilettage, Chats, NAC, Conseils, Avis
+            </div>
+          </div>
+        </>}
+      </div>
+
+      {/* Footer */}
+      <div style={{textAlign:"center",padding:"20px 20px 30px",borderTop:"1px solid rgba(0,0,0,0.06)"}}>
+        <div style={{fontSize:11,color:"#999"}}>Maquette préparée pour <b style={{color:"#6D4C2E"}}>Poils & Plumes</b></div>
+        <div style={{fontSize:10,color:"#BBB",marginTop:2}}>Design & stratégie — 2026</div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.render(<App/>, document.getElementById('root'));
+</script>
+</body>
+</html>
